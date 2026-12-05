@@ -48,12 +48,12 @@ docker compose up --build
 ## Langkah Deployment ke AWS
 1. Buat **VPC** dengan Public & Private Subnets.
 2. Buat **Security Groups**:
-   - `sg-ec2`: Inbound `8000` (0.0.0.0/0) dan `22` (My IP).
-   - `sg-rds`: Inbound `5432` hanya dari `sg-ec2`.
+   - `ec2-api-sg`: Inbound `8000` (0.0.0.0/0) dan `22` (My IP).
+   - `rds-db-sg`: Inbound `5432` hanya dari `ec2-api-sg`.
 3. Buat **S3 Bucket** (Block all public access: ON).
 4. Buat **IAM Role** untuk EC2 dengan izin akses ke S3 bucket tersebut.
-5. Buat **RDS PostgreSQL** di Private Subnet dengan `sg-rds` dan `Publicly accessible: No`.
-6. Luncurkan **EC2 (`t3.micro`)** di Public Subnet dengan `sg-ec2` dan IAM Role tersebut.
+5. Buat **RDS PostgreSQL** di Private Subnet dengan `rds-db-sg` dan `Publicly accessible: No`.
+6. Luncurkan **EC2 (`t3.micro`)** di Public Subnet dengan `ec2-api-sg` dan IAM Role tersebut.
 7. SSH ke EC2, install Docker, clone repository ini, buat file `.env`, lalu jalankan:
    ```bash
    docker build -t task-tracker .
